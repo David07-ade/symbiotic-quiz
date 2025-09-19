@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symbiotic x Tanssi Partnership</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        padding: 20px;
+        background-color: #c1ff00; /* neon green background */
+        color: black; /* text color */
+      }
+      .quiz-container {
+        max-width: 600px;
+        margin: auto;
+      }
+      /* Custom button styles */
+      .btn-custom {
+        background-color: black;
+        color: #c1ff00;
+        border: none;
+      }
+      .btn-custom:hover {
+        background-color: #9ed600; /* darker green on hover */
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quiz-container">
+      <h2 class="text-center">Symbiotic x Tanssi</h2>
+      <div id="quiz" class="mt-4"></div>
+      <div id="result" class="mt-3"></div>
+      <div id="next-btn" class="text-center mt-3">
+        <button class="btn btn-custom" onclick="nextQuestion()" disabled>
+          Next Question
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          question:
+            "What problem does the Symbiotic x Tanssi partnership mainly solve for new appchains?",
+          options: [
+            "Increasing gas fees on Ethereum",
+            "Slow validator bootstrapping and weak security",
+            "Creating NFTs automatically",
+            "Mining Bitcoin faster",
+          ],
+          answer: "Slow validator bootstrapping and weak security",
+        },
+        {
+          question: "What is the purpose of the Tanssi Vault on Symbiotic?",
+          options: [
+            "To store NFTs from gaming appchains",
+            "To let users stake assets and secure multiple networks",
+            "To buy and sell Bitcoin directly",
+            "To upgrade Ethereum’s base layer",
+          ],
+          answer: "To let users stake assets and secure multiple networks",
+        },
+        {
+          question:
+            "Which type of assets can stakers deposit into Symbiotic vaults?",
+          options: [
+            "Only Bitcoin mined on-chain",
+            "Any ERC-20 tokens, like LSTs or $TANSSI",
+            "Only stablecoins like USDC",
+            "Only NFTs",
+          ],
+          answer: "Any ERC-20 tokens, like LSTs or $TANSSI",
+        },
+        {
+          question:
+            "What role does Tanssi play in the integration with Symbiotic?",
+          options: [
+            "It builds hardware mining rigs",
+            "It acts as an orchestration layer for appchains",
+            "It manages Ethereum validator withdrawal",
+            "It creates meme tokens for communities",
+          ],
+          answer: "It acts as an orchestration layer for appchains",
+        },
+        {
+          question: "What happens when developers use Tanssi with Symbiotic?",
+          options: [
+            "They can launch appchains in minutes with Ethereum-grade security",
+            "They need to wait months before their chain goes live",
+            "They lose access to staking rewards",
+            "They must mine Bitcoin first",
+          ],
+          answer:
+            "They can launch appchains in minutes with Ethereum-grade security",
+        },
+        {
+          question: "When was the Tanssi Vault launched on Symbiotic?",
+          options: [
+            "January 2023",
+            "August 2024",
+            "September 2025",
+            "December 2022",
+          ],
+          answer: "September 2025",
+        },
+        {
+          question: "What do operators do in the Symbiotic x Tanssi system?",
+          options: [
+            "Run nodes and validate networks secured by restaked assets",
+            "Mint new tokens on Tanssi",
+            "Buy and sell NFTs",
+            "Only provide liquidity on Uniswap",
+          ],
+          answer: "Run nodes and validate networks secured by restaked assets",
+        },
+        {
+          question:
+            "Which tool from Tanssi helps developers launch appchains quickly?",
+          options: [
+            "Block explorer only",
+            "The orchestration layer with pre-built modules",
+            "A centralized server for chains",
+            "A Bitcoin mining pool",
+          ],
+          answer: "The orchestration layer with pre-built modules",
+        },
+        {
+          question:
+            "What type of security does Symbiotic provide to appchains launched with Tanssi?",
+          options: [
+            "Centralized cloud-based security",
+            "No security at all",
+            "Ethereum-grade shared security via restaking",
+            "Only Bitcoin proof-of-work security",
+          ],
+          answer: "Ethereum-grade shared security via restaking",
+        },
+        {
+          question:
+            "Which campaign highlighted the Tanssi Vault going live on Symbiotic?",
+          options: [
+            "Summer of Symbiotic",
+            "Winter of Validators",
+            "Bitcoin Lightning Week",
+            "NFT Summer Festival",
+          ],
+          answer: "Summer of Symbiotic",
+        },
+      ];
+
+      let currentQuestion = 0;
+      let score = 0;
+      let answered = false;
+      let playerName = "";
+
+      // Ask player name at the beginning
+      window.onload = function () {
+        playerName = prompt("Welcome! Please enter your name:") || "Player";
+        alert(
+          `Hi ${playerName}, get ready for the Symbiotic x Tanssi quiz! 🚀`
+        );
+        loadQuestion();
+      };
+
+      function loadQuestion() {
+        if (currentQuestion >= questions.length) {
+          endGame();
+          return;
+        }
+        const q = questions[currentQuestion];
+        let html = `<h5>${q.question}</h5>`;
+        q.options.forEach((opt) => {
+          html += `<button class="btn btn-custom w-100 mt-2" onclick="checkAnswer('${opt}')">${opt}</button>`;
+        });
+        document.getElementById("quiz").innerHTML = html;
+        document.getElementById("result").innerHTML = "";
+        document.querySelector("#next-btn button").disabled = true;
+        answered = false;
+      }
+
+      function checkAnswer(selected) {
+        if (answered) return; // prevent multiple answers
+        answered = true;
+
+        const correct = questions[currentQuestion].answer;
+        if (selected === correct) {
+          score++;
+          document.getElementById("result").innerHTML =
+            '<div class="alert alert-success">✅ Correct!</div>';
+        } else {
+          if (currentQuestion < questions.length - 1) {
+            document.getElementById("result").innerHTML =
+              '<div class="alert alert-danger">❌ Wrong! Correct answer: ' +
+              correct +
+              "</div>";
+          }
+        }
+        document.querySelector("#next-btn button").disabled = false;
+      }
+
+      function nextQuestion() {
+        currentQuestion++;
+        loadQuestion();
+      }
+
+      function endGame() {
+        document.getElementById("quiz").innerHTML = `<h4>Game Over! 🎉</h4>
+          <p>Your score: ${score}/${questions.length}</p>
+          <p>👏 Thank you, <b>${playerName}</b>, for participating in the quiz!</p>
+          <button class="btn btn-custom mt-3" onclick="restartGame()">Restart Quiz</button>`;
+        document.getElementById("next-btn").style.display = "none";
+        document.getElementById("result").innerHTML = "";
+
+        // Appreciation alert
+        alert(`Well done, ${playerName}! 🎉 Thanks for taking the quiz.`);
+      }
+
+      function restartGame() {
+        currentQuestion = 0;
+        score = 0;
+        document.getElementById("next-btn").style.display = "block";
+        loadQuestion();
+      }
+    </script>
+  </body>
+</html>
